@@ -1,0 +1,41 @@
+# Project: AI Sales & CRM Agent - Full Requirements
+
+## 1. Business Context & Problem Statement
+The target is small-to-medium businesses or B2B sales teams. Sales teams currently waste time on manual data entry, logging calls/emails, and searching for previous interactions. This project builds a headless AI CRM agent that manages the sales pipeline through natural language chat or voice.
+
+## 2. Core Objectives
+- Allow users to update CRM records via natural language.
+- Extract structured info (Leads, Contacts, Companies, Deals, Activities).
+- Track lead lifecycle stages and generate follow-up reminders.
+- Retrieve lead history and generate pipeline reports.
+- Request user confirmation before writing to the database.
+
+## 3. Agent Roles & Responsibilities
+- CRM Agent (MVP): Understands updates, retrieves records, and updates tables.
+- Conversation Intake Agent: Interprets messages and extracts entities.
+- Validation Agent: Checks for missing fields, duplicates, and data quality.
+- Follow-Up Agent: Creates next steps and tasks.
+- Reporting Agent: Generates funnel reports and pipeline summaries.
+
+## 4. Knowledge Base (RAG Sources)
+- Sales process documentation and qualification criteria.
+- Deal stage definitions and product/service catalogs.
+- Pricing documents and email/proposal templates.
+- CRM data dictionary and historical sales notes.
+
+## 5. Functional Toolset
+- extract_crm_update(text): Extract data from user messages.
+- search_lead(name): Find existing records.
+- update_lead_status(id, status): Update the sales stage.
+- log_activity(data): Save calls, meetings, and notes.
+- generate_pipeline_report(): Summarize funnel metrics.
+
+## 6. Data Model & Storage
+- Leads Table: Profile, source, and status.
+- Deals Table: Opportunities, value, and close dates.
+- Activities Table: Logs of interactions.
+- Memory: Short-term (session state) and Long-term (PostgreSQL/SQLite).
+
+## 7. Example Workflow
+User input: "I spoke with Ahmed from GulfTech today. They want the AI bootcamp for 25 employees. Budget 80K SAR. Need proposal next Monday. Move to qualified lead."
+Agent Action: Extracts Ahmed (Contact), GulfTech (Company), 80K (Value), and updates status to "Qualified".
